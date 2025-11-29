@@ -1,0 +1,23 @@
+package {{ .Package }}
+
+import domain "{{ .Project }}/internal/domain/{{ .Package }}"
+
+type {{ .Service }}Handler struct {
+    service *domain.{{ .Service }}Service
+}
+
+func New{{ .Service }}Handler(s *domain.{{ .Service }}Service) *{{ .Service }}Handler {
+    return &{{ .Service }}Handler{service: s}
+}
+
+func (h *{{ .Service }}Handler) Handle(cmd {{ .Service }}Command) (*{{ .Service }}Response, error) {
+    res, err := h.service.Process(cmd.ID, cmd.Data)
+    if err != nil {
+        return nil, err
+    }
+
+    return &{{ .Service }}Response{
+        ID:     res.ID,
+        Data: res.Output,
+    }, nil
+}

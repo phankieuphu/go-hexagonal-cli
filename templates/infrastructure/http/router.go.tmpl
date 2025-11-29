@@ -1,0 +1,14 @@
+package http
+
+import (
+    "net/http"
+)
+
+func NewRouter(controller http.Handler) http.Handler {
+    mux := http.NewServeMux()
+
+    // Route for processing
+    mux.Handle("/process", controller)
+
+    return mux
+}

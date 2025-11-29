@@ -1,0 +1,36 @@
+package {{ .Package }}
+
+type ExternalClient interface {
+    Execute(input map[string]interface{}) (map[string]interface{}, error)
+}
+
+type {{ .Service }}Service struct {
+    external ExternalClient
+    repo     {{ .Service }}Repository
+}
+
+func New{{ .Service }}Service(ext ExternalClient, repo {{ .Service }}Repository) *{{ .Service }}Service {
+    return &{{ .Service }}Service{
+        external: ext,
+        repo:     repo,
+    }
+}
+
+func (s *{{ .Service }}Service) Process(inputID string, input map[string]interface{}) (*{{ .Service }}, error) {
+    output, err := s.external.Execute(input)
+    if err != nil {
+        return nil, err
+    }
+
+    item := &{{ .Service }}{
+        ID:     inputID,
+        Input:  input,
+        Output: output,
+    }
+
+    if err := s.repo.Save(item); err != nil {
+        return nil, err
+    }
+
+    return item, nil
+}

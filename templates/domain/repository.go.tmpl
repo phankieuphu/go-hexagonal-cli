@@ -1,0 +1,5 @@
+package {{ .Package }}
+
+type {{ .Service }}Repository interface {
+    Save(item *{{ .Service }}) error
+}

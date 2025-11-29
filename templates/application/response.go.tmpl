@@ -1,0 +1,6 @@
+package {{ .Package }}
+
+type {{ .Service }}Response struct {
+    ID  string                 `json:"id"`
+    Data    map[string]interface{} `json:"data"`
+}

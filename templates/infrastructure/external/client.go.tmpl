@@ -1,0 +1,29 @@
+package external
+
+import (
+    "bytes"
+    "encoding/json"
+    "net/http"
+)
+
+type HTTPClient struct {
+    Endpoint string
+}
+
+func NewHTTPClient(endpoint string) *HTTPClient {
+    return &HTTPClient{Endpoint: endpoint}
+}
+
+func (c *HTTPClient) Execute(input map[string]interface{}) (map[string]interface{}, error) {
+    b, _ := json.Marshal(input)
+    resp, err := http.Post(c.Endpoint, "application/json", bytes.NewBuffer(b))
+    if err != nil {
+        return nil, err
+    }
+    defer resp.Body.Close()
+
+    var out map[string]interface{}
+    json.NewDecoder(resp.Body).Decode(&out)
+
+    return out, nil
+}

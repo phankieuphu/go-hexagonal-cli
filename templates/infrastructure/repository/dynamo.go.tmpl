@@ -1,0 +1,33 @@
+package repository
+
+import (
+    "context"
+
+    "github.com/aws/aws-sdk-go-v2/aws"
+    "github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue"
+    "github.com/aws/aws-sdk-go-v2/service/dynamodb"
+
+    domain "{{ .Project }}/internal/domain/{{ .Package }}"
+)
+
+type Dynamo{{ .Service }}Repository struct {
+    client    *dynamodb.Client
+    tableName string
+}
+
+func NewDynamo{{ .Service }}Repository(c *dynamodb.Client, table string) *Dynamo{{ .Service }}Repository {
+    return &Dynamo{{ .Service }}Repository{client: c, tableName: table}
+}
+
+func (r *Dynamo{{ .Service }}Repository) Save(s *domain.{{ .Service }}) error {
+    item, err := attributevalue.MarshalMap(s)
+    if err != nil {
+        return err
+    }
+
+    _, err = r.client.PutItem(context.TODO(), &dynamodb.PutItemInput{
+        TableName: aws.String(r.tableName),
+        Item:      item,
+    })
+    return err
+}
