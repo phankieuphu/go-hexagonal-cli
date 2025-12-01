@@ -18,7 +18,6 @@ This generator creates:
 - Dynamic naming based on the service name  
 
 Everything is produced using `.tmpl` template files and rendered into a clean Go project.
-
 ---
 
 ## 🚀 Features
@@ -44,6 +43,8 @@ Install globally:
 go install github.com/<your-github>/go-hexagonal-cli@latest
 ````
 
+
+![Demo](assets/demo.gif)
 Make sure your Go bin is in PATH:
 
 ```bash
