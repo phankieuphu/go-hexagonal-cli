@@ -4,7 +4,7 @@
 
 A command-line tool that scaffolds production-ready **Hexagonal Architecture (Ports & Adapters)** services in Go.
 
-Reference: https://en.wikipedia.org/wiki/Hexagonal_architecture_(software)
+Reference: [Hexagon](https://en.wikipedia.org/wiki/Hexagonal_architecture_(software))
 
 This generator creates:
 
